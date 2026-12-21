@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 1% score — Ghostrun</title>
+<meta name="description" content="Your Gap Test result: score out of 10, your rung, and the one practice costing you the most.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="../../">ghostrun<b>.</b></a>
+  <div class="links">
+    <a href="../../#how">How it works</a>
+    <a href="../../#curriculum">Curriculum</a>
+    <a href="../../#pricing">Pricing</a>
+    <a href="../../ghost-traces/">Ghost traces</a>
+  </div>
+  <div class="right"><a class="btn primary small" href="../">Take the free Gap Test</a></div>
+</div></nav>
+
+<section style="padding-top:40px"><div class="wrap" id="resultRoot">
+  <!-- rendered by script -->
+</div></section>
+
+<script src="../../app.js"></script>
+<script>
+(function(){
+  var root = document.getElementById('resultRoot');
+  var raw = null;
+  try { raw = localStorage.getItem('ghostrun_answers'); } catch(e){}
+  var answers = null;
+  try { answers = raw ? JSON.parse(raw) : null; } catch(e){}
+  if (!answers || answers.length !== GR.QUESTIONS.length || answers.some(function(a){return a === null;})) {
+    root.innerHTML = '<div class="eyebrow">No answers yet</div><h2 style="margin-top:8px">Take the Gap Test first.</h2>' +
+      '<p class="muted">Ten yes/no questions, two minutes.</p><p style="margin-top:14px"><a class="btn primary" href="../">Take the free Gap Test — 2 min</a></p>';
+    return;
+  }
+  var r = GR.result(answers);
+  var n = r.score;
+  var rungLine = 'Your rung: ' + r.rung.code + ' — ' + r.rung.name;
+  var brk = GR.QUESTIONS.map(function(q, i){
+    var ok = answers[i] === 1;
+    return '<tr><td>' + q.q + '</td><td style="color:' + (ok ? 'var(--ok)' : 'var(--accent)') + '">' + (ok ? 'YES' : 'NO') + '</td></tr>';
+  }).join('');
+  var mail = 'mailto:hello@getghostrun.com?subject=' + encodeURIComponent('My Ghostrun Gap Test result: ' + n + '/10') +
+    '&body=' + encodeURIComponent('My score: ' + n + '/10 — ' + r.rung.code + ' ' + r.rung.name + '\nOne practice costing me most: ' + r.fix.practice + '\nFix: ' + r.fix.fix + '\n\nSend me my report and my first brief.');
+  root.innerHTML =
+    '<div class="gridresult">' +
+      '<div>' +
+        '<div class="eyebrow">Your 1% score</div>' +
+        '<div class="dial">' + n + '<span style="font-size:34px;color:var(--muted)">/10</span></div>' +
+        '<div class="rungline">' + rungLine + '</div>' +
+        '<p class="small" style="margin-top:10px;max-width:520px">49% of ChatGPT messages are people just asking. 9% of US workers use AI daily for work. Most people score 0 or 1.</p>' +
+        '<div class="fixbox">' +
+          '<div class="lab">THE ONE PRACTICE COSTING YOU MOST</div>' +
+          '<b style="font-size:17px">' + r.fix.practice + '</b>' +
+          '<p style="margin:6px 0 0">' + r.fix.fix + '</p>' +
+        '</div>' +
+        '<p style="margin-top:8px"><a class="btn primary" href="../../join/">Start your Trial Lap free — the ghost runs your first brief tonight →</a></p>' +
+        '<p class="small" style="margin-top:10px"><a href="' + mail + '">Email me my report</a> · <a href="../../ghost-traces/">See what a 9/10 looks like →</a> · <a href="../">Retake the test</a></p>' +
+        '<p class="small" style="margin-top:6px">Score 0 or 1? Normal. Week 1 is one brief, one ghost trace, one rebuild. Your score moves in days, not years.</p>' +
+      '</div>' +
+      '<div>' +
+        '<div class="eyebrow" style="margin-bottom:8px">Breakdown</div>' +
+        '<table class="brk">' + brk + '</table>' +
+      '</div>' +
+    '</div>';
+  GR.track('result_viewed', {score: n});
+})();
+</script>
+</body>
+</html>

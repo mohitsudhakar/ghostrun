@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join the launch cohort — Ghostrun</title>
+<meta name="description" content="The Trial Lap opens 12 Jan 2027. Put your email in and we'll send your first brief.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="../">ghostrun<b>.</b></a>
+  <div class="links">
+    <a href="../#how">How it works</a>
+    <a href="../#curriculum">Curriculum</a>
+    <a href="../#pricing">Pricing</a>
+    <a href="../ghost-traces/">Ghost traces</a>
+  </div>
+  <div class="right"><a class="btn primary small" href="../gap-test/">Take the free Gap Test</a></div>
+</div></nav>
+
+<header class="hero" style="padding:48px 0 20px;border-bottom:0"><div class="wrap">
+  <div class="eyebrow">Launch cohort · opens 12 Jan 2027</div>
+  <h1 style="font-size:52px">Your first brief is one email away.</h1>
+  <p class="sub">The Trial Lap is free for 7 days, no card: one brief, one ghost trace, one Gap Report, one rebuild. Put your email in and we'll send your first brief on day one.</p>
+</div></header>
+
+<section style="border-bottom:0;padding-top:8px"><div class="wrap" style="max-width:640px">
+  <form id="joinForm" class="card" style="display:flex;flex-direction:column;gap:12px">
+    <label for="email" class="eyebrow">Your email</label>
+    <input id="email" name="email" type="email" required placeholder="you@work.com" style="font-size:16px;padding:12px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans)">
+    <button class="btn primary" type="submit">Send me my first brief →</button>
+    <p class="small" id="joinMsg">No card. Cancel any time. We only email you about Ghostrun.</p>
+  </form>
+  <p class="small" style="margin-top:16px">Already know someone who should be in the launch cohort? Send them <span class="mono">getghostrun.com</span>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="mono">ghostrun · getghostrun.com · hello@getghostrun.com · © 2026 Ghostrun Pte Ltd</div>
+  <div class="links"><a href="../gap-test/">Free Gap Test</a> · <a href="../ghost-traces/">Ghost traces</a> · <a href="../#pricing">Pricing</a></div>
+  <p style="margin-top:8px">Ghostrun grades your work. It does not replace your AI subscription.</p>
+</div></footer>
+
+<script>
+document.getElementById('joinForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('email').value.trim();
+  if (!email) return;
+  try { localStorage.setItem('ghostrun_waitlist_email', email); } catch(e){}
+  var msg = document.getElementById('joinMsg');
+  msg.textContent = 'You are on the launch cohort list — ' + email + '. Opening your mail app to confirm…';
+  msg.style.color = 'var(--ok)';
+  var body = encodeURIComponent('Add me to the Ghostrun launch cohort: ' + email + '\n\nMy Gap Test score: ' + (function(){ try { var a = JSON.parse(localStorage.getItem('ghostrun_answers')); if (a) return a.reduce(function(x,y){return x+(y||0)},0) + '/10'; } catch(e){} return 'not taken yet'; })() + '\n');
+  window.location.href = 'mailto:hello@getghostrun.com?subject=' + encodeURIComponent('Ghostrun launch cohort') + '&body=' + body;
+});
+</script>
+</body>
+</html>

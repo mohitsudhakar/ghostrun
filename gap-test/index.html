@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Gap Test — Ghostrun</title>
+<meta name="description" content="Ten yes/no questions. Two minutes. Score out of 10, your rung, and the one practice costing you the most.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="../">ghostrun<b>.</b></a>
+  <div class="links">
+    <a href="../#how">How it works</a>
+    <a href="../#curriculum">Curriculum</a>
+    <a href="../#pricing">Pricing</a>
+    <a href="../ghost-traces/">Ghost traces</a>
+  </div>
+  <div class="right"><a class="btn primary small" href="../gap-test/">Take the free Gap Test</a></div>
+</div></nav>
+
+<header class="hero" style="padding:48px 0 20px;border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">The 1% diagnostic · free · no signup</div>
+  <h1 style="font-size:54px">Are you the 99% or the 1%?</h1>
+  <p class="sub">Ten yes/no questions. Two minutes. You get your score out of 10, your rung, and the one practice costing you the most.</p>
+</div></header>
+
+<section style="border-bottom:0;padding-top:26px"><div class="wrap">
+  <div class="qlist" id="qlist"></div>
+  <div class="progress" id="progress">0 of 10 — keep going. Most people score 0 or 1.</div>
+  <div class="cta-row" style="margin-top:20px">
+    <button class="btn primary" id="scoreBtn" disabled>Score me →</button>
+  </div>
+  <p class="small" style="margin-top:12px">No account needed. Answers are stored anonymously; email only if you want the report.</p>
+  <p class="small" style="margin-top:18px"><a href="../">← Back to Ghostrun</a></p>
+</div></section>
+
+<script src="../app.js"></script>
+<script>
+(function(){
+  var Q = GR.QUESTIONS;
+  var answers = new Array(Q.length).fill(null);
+  var list = document.getElementById('qlist');
+  list.innerHTML = Q.map(function(item, i){
+    return '<div class="q"><div class="qn">' + String(i+1).padStart(2,'0') + '</div>' +
+      '<div class="qt">' + item.q + '</div>' +
+      '<div class="toggle" data-i="' + i + '">' +
+      '<button type="button" class="yes" data-v="1">Yes</button>' +
+      '<button type="button" class="no" data-v="0">No</button>' +
+      '</div></div>';
+  }).join('');
+
+  list.addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    var wrap = btn.closest('.toggle'); var i = +wrap.dataset.i; var v = btn.dataset.v === '1' ? 1 : 0;
+    answers[i] = v;
+    wrap.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); b.classList.remove('no'); });
+    btn.classList.add('on'); if (v === 0) btn.classList.add('no');
+    var n = answers.filter(function(a){ return a !== null; }).length;
+    document.getElementById('progress').textContent = n + ' of 10 — ' + (n === 10 ? 'ready.' : 'keep going. Most people score 0 or 1.');
+    document.getElementById('scoreBtn').disabled = n !== 10;
+    GR.track('gap_test_start', {answered: n});
+  });
+
+  document.getElementById('scoreBtn').addEventListener('click', function(){
+    try { localStorage.setItem('ghostrun_answers', JSON.stringify(answers)); localStorage.setItem('ghostrun_answers_at', Date.now()); } catch(e){}
+    GR.track('gap_test_complete', {score: answers.reduce(function(a,b){return a+b},0)});
+    window.location.href = 'result/';
+  });
+  GR.track('gap_test_start', {answered: 0});
+})();
+</script>
+</body>
+</html>
