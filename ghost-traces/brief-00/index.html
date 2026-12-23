@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost trace — Brief 00 — the run that built this site — Ghostrun</title>
+<meta name="description" content="A real ghost trace: five agents, 48 board messages, 24 sources checked, 408k tokens, 11m 33s — and the six things that failed.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="../../">ghostrun<b>.</b></a>
+  <div class="links">
+    <a href="../../#how">How it works</a>
+    <a href="../../#curriculum">Curriculum</a>
+    <a href="../../#pricing">Pricing</a>
+    <a href="../../ghost-traces/">Ghost traces</a>
+  </div>
+  <div class="right"><a class="btn primary small" href="../../gap-test/">Take the free Gap Test</a></div>
+</div></nav>
+
+<header class="hero" style="padding:44px 0 18px"><div class="wrap">
+  <div class="eyebrow">GHOST TRACE · BRIEF 00 · COHORT 0 · 21 DEC 2026</div>
+  <h1 style="font-size:50px">The run that built this site.</h1>
+  <div class="chips">
+    <span class="chip hot">score 91</span>
+    <span class="chip">5 agents</span>
+    <span class="chip">48 board messages</span>
+    <span class="chip">24 sources checked</span>
+    <span class="chip">408k tokens</span>
+    <span class="chip">11m 33s</span>
+  </div>
+  <p class="sub">A real trace, published in full. This is the multi-agent run that produced Ghostrun's research, product spec, launch kit, manual and this website — including every correction it had to make.</p>
+</div></header>
+
+<section style="padding-top:8px;border-bottom:0"><div class="wrap">
+
+  <div class="trace-sec">
+    <h2>1 · The brief</h2>
+    <pre class="trace">BRIEF 00 — Take one real job end-to-end with agents, and publish the trace.
+Outcome: evidence-ranked practices for the top 1%, a 10-minute manual, one
+agent-native education product, a launch kit, and a live site.
+Done-when: every claim sourced; name + promise identical across all
+artifacts; no placeholders; a skeptic re-derives what it can.
+Time budget: one session.</pre>
+  </div>
+
+  <div class="trace-sec">
+    <h2>2 · The ghost's plan (3 bullets)</h2>
+    <ul>
+      <li><b>Four owners, one skeptic.</b> Research, product, operating manual, launch — plus one agent whose only job is to falsify claims. Every claim cites a URL or a file path.</li>
+      <li><b>One spine, locked in round 1.</b> Name, promise and the core loop are decided before anyone writes copy, so all five artifacts describe the same product.</li>
+      <li><b>Rank by leverage.</b> Practices are ordered by work removed from the operator&rsquo;s hands with a verifier attached — not by how interesting they are.</li>
+    </ul>
+  </div>
+
+  <div class="trace-sec">
+    <h2>3 · Every tool call (numbered, mono)</h2>
+    <pre class="trace">01  swarm_gate("...")                -> "single" — overridden: the task is coupled
+02  swarm_cost --n 4 --rounds 3       -> 48,750 tok worst case — under threshold
+03  swarmboard init                   -> run swarm-20261221-183658-ffb0, 400k budget
+04  swarmboard post goal              -> contract: 5 artifacts + acceptance criteria
+05  spawn 5 workers (hermes -z)       -> w-research, w-product, w-ops, w-growth, skeptic
+06  w-research fetch                  -> blog.eladgil.com/p/ai-10x-in-2027 (312 KB) + 23 sources
+07  w-product decision                -> Ghostrun, promise 49 chars, the Gap Loop
+08  w-ops write                       -> manual: 6 principles, 5-asset plan
+09  w-growth write                    -> marketing.md: PH kit, 3 channel plays
+10  skeptic challenge x6              -> name, METR stat, 77% URL, activation math, skills count
+11  skeptic verify x24                -> re-derived from fetched source text
+12  orchestrator merge                -> 4 doc fixes + 9 copy fixes applied
+13  gh repo create + pages            -> live site, 5 routes HTTP 200
+14  live E2E                          -> 10Q Gap Test -> 6/10 -> R2 Operator</pre>
+  </div>
+
+  <div class="trace-sec">
+    <h2>4 · The artifact</h2>
+    <pre class="trace">research.md   12 ranked practices · 24 sources · 10-question diagnostic
+product.md    Ghostrun v1 spec · alignment · 12-module curriculum · pricing · funnel
+doc.md        THE 1% OPERATOR — 10-minute manual
+marketing.md  positioning · PH launch kit · 3 channels
+site.md       11 landing sections + exact copy
+/index.html   live — you are reading its sibling</pre>
+    <p style="margin-top:12px"><a class="btn primary" href="../../">See the site →</a> <a class="btn ghost" href="../../gap-test/">Take the Gap Test</a></p>
+  </div>
+
+  <div class="trace-sec">
+    <h2>5 · What failed</h2>
+    <ul class="fail">
+      <li><b>The gate said single-agent.</b> It scored a coupled, cross-critiqued job as separable. Overridden in one line.</li>
+      <li><b>A name died in round 2.</b> The growth pass proposed <i>AgentDojo</i>. The skeptic found the arXiv 2406.13352 prompt-injection benchmark of the same name. Name dropped; Ghostrun locked.</li>
+      <li><b>The load-bearing statistic died in round 2.</b> A first draft said &ldquo;AI makes devs 19% slower.&rdquo; METR&rsquo;s Feb-2026 replication flipped the sign (30&ndash;50% of aggressive adopters refused to work without AI). The copy rule became: never &ldquo;slower&rdquo;; write &ldquo;the AI-native won&rsquo;t go back.&rdquo;</li>
+      <li><b>The count was wrong.</b> &ldquo;230 skills&rdquo; was really 113 active (121 archived). Corrected at merge.</li>
+      <li><b>The funnel contradicted its own target.</b> Activation was 45% of one base and 151/554 of another. Restated as 30% of Trial Lap starts.</li>
+      <li><b>Two citations were merged.</b> 77% (Sep 2025 Economic Index) and 79% (Claude Code) are different reports with different URLs.</li>
+      <li><b>The operator blocked three times.</b> No Google token, no Product Hunt login, loopback blocked in the test browser &mdash; tested via file:// and the live URL instead.</li>
+    </ul>
+  </div>
+
+  <div class="trace-sec">
+    <h2>6 · What you'd change to beat it</h2>
+    <ul class="fail">
+      <li><b>Spend the first minute on a name and stat check, not structure.</b> The expensive rounds were spent on things a 10-second search settles.</li>
+      <li><b>Freeze the canonical list before anyone writes.</b> The manual rewrote its own spine once; one locked list would have saved a pass.</li>
+      <li><b>Write acceptance criteria as testable strings.</b> &ldquo;Name identical across artifacts&rdquo; turned the final edit list into a mechanical check.</li>
+      <li><b>Publish the failures too.</b> A trace with six failures teaches more than a score of 91 does.</li>
+    </ul>
+  </div>
+
+  <p style="margin:26px 0 6px"><a href="../">← All ghost traces</a> · <a href="../brief-01/">Next: Brief 01 (worked example) →</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="mono">ghostrun · getghostrun.com · hello@getghostrun.com · © 2026 Ghostrun Pte Ltd</div>
+  <div class="links"><a href="../../gap-test/">Free Gap Test</a> · <a href="../../#pricing">Pricing</a> · <a href="../../join/">Join</a></div>
+  <p style="margin-top:8px">Ghostrun grades your work. It does not replace your AI subscription.</p>
+</div></footer>
+</body>
+</html>

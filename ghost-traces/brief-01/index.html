@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost trace — Brief 01 — Delegate end-to-end (worked example) — Ghostrun</title>
+<meta name="description" content="Worked example: the ghost ran Brief 01 cold in 4m 12s for $0.38 and scored 91. You scored 44, rebuilt to 81.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="wordmark" href="../../">ghostrun<b>.</b></a>
+  <div class="links">
+    <a href="../../#how">How it works</a>
+    <a href="../../#curriculum">Curriculum</a>
+    <a href="../../#pricing">Pricing</a>
+    <a href="../../ghost-traces/">Ghost traces</a>
+  </div>
+  <div class="right"><a class="btn primary small" href="../../gap-test/">Take the free Gap Test</a></div>
+</div></nav>
+
+<header class="hero" style="padding:44px 0 18px"><div class="wrap">
+  <div class="eyebrow">GHOST TRACE · BRIEF 01 · WORKED EXAMPLE</div>
+  <h1 style="font-size:50px">Delegate end-to-end, don&rsquo;t chat.</h1>
+  <div class="chips">
+    <span class="chip hot">ghost 91</span>
+    <span class="chip">you 44 → rebuild 81</span>
+    <span class="chip">7 tool calls</span>
+    <span class="chip">4m 12s</span>
+    <span class="chip">$0.38 tokens</span>
+  </div>
+  <p class="sub">Worked example from our trial laps: the same brief, run twice — once by a chat-first operator, once by a ghost agent with tools. Every step published.</p>
+</div></header>
+
+<section style="padding-top:8px;border-bottom:0"><div class="wrap">
+
+  <div class="trace-sec">
+    <h2>1 · The brief</h2>
+    <pre class="trace">BRIEF 01 — Take the three tasks you did with AI most often last week.
+Rewrite each as an outcome brief and delegate one to an agent with tools.
+Done-when: the agent finished without asking you a follow-up question,
+and you can test the result before it ships.</pre>
+  </div>
+
+  <div class="trace-sec">
+    <h2>2 · The ghost's plan (3 bullets)</h2>
+    <ul>
+      <li>Pick the task with a real deadline and a testable result — not the easiest one on the list.</li>
+      <li>Write the brief as an outcome: deliverable, audience, constraints, done-when test, time budget. Do not give steps.</li>
+      <li>Hand it to an agent with tools; check against the done-when test before returning the artifact.</li>
+    </ul>
+  </div>
+
+  <div class="trace-sec">
+    <h2>3 · Every tool call (numbered, mono)</h2>
+    <pre class="trace">01  files.read(week_notes.md)          -> 3 recurring tasks
+02  calendar.list(week)                -> 2 deadlines -> pick: follow-up email thread
+03  files.write(brief.md)              -> outcome brief, 5 lines
+04  agent.run(tools: files, browser)   -> draft + 2 reference docs read
+05  eval.check(done_when)              -> 5/5 pass
+06  files.write(artifact.md)           -> follow-up email + 2 attachment drafts
+07  ledger.log(cost, wall_clock)       -> $0.38, 4m 12s</pre>
+  </div>
+
+  <div class="trace-sec">
+    <h2>4 · The artifact</h2>
+    <pre class="trace">DELIVERABLE  one follow-up email to A. covering the 3 open points
+AUDIENCE     A. (external, technical)
+CONSTRAINTS  under 150 words · no new commitments · cite the 2 docs
+DONE WHEN    all 3 points answered · each claim links its source · tone neutral
+TIME BUDGET  20 min</pre>
+  </div>
+
+  <div class="trace-sec">
+    <h2>5 · What failed</h2>
+    <ul class="fail">
+      <li><b>Your first pass: 44/100.</b> Delegation depth 14 · context 8 · verification 12 · memory 4 · time saved 6. The brief gave the agent steps, not an outcome; nothing was kept for reuse.</li>
+      <li><b>The ghost's first pass: 71.</b> One claim in the draft had no source. The done-when check caught it, the ghost re-ran with the source check, and scored 91.</li>
+      <li><b>One wrong turn.</b> The ghost spent ~90 seconds looking for a file it should have been handed in the first move. 91 is not a perfect run — it&rsquo;s a verified one.</li>
+    </ul>
+    <p class="small" style="margin-top:8px">The line that closes the gap: &ldquo;Your brief gave the agent steps. The ghost&rsquo;s brief gave it an outcome, a done-when test, and the three files it needed before its first move.&rdquo;</p>
+  </div>
+
+  <div class="trace-sec">
+    <h2>6 · What you'd change to beat it</h2>
+    <ul class="fail">
+      <li>Give the agent the three files before its first move — that was the ghost&rsquo;s only hesitation.</li>
+      <li>Write the done-when test before writing the brief. It is the brief.</li>
+      <li>Beat 91: add an adversarial check that catches the one claim the ghost took on trust.</li>
+    </ul>
+  </div>
+
+  <p style="margin:26px 0 6px"><a href="../">← All ghost traces</a> · <a href="../brief-00/">See: Brief 00, the run that built this site →</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="mono">ghostrun · getghostrun.com · hello@getghostrun.com · © 2026 Ghostrun Pte Ltd</div>
+  <div class="links"><a href="../../gap-test/">Free Gap Test</a> · <a href="../../#pricing">Pricing</a> · <a href="../../join/">Join</a></div>
+  <p style="margin-top:8px">Ghostrun grades your work. It does not replace your AI subscription.</p>
+</div></footer>
+</body>
+</html>
